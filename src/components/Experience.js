@@ -100,6 +100,15 @@ const Points = styled.ul`
   }
 `;
 
+const GroupName = styled.h4`
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 8px;
+`;
+
 const Experience = () => (
   <Section id="experience" aria-labelledby="experience-title">
     <Container>
@@ -116,14 +125,19 @@ const Experience = () => (
                 {job.period} · {job.type}
               </When>
             </Head>
-            <Points>
-              {job.points.map((p) => (
-                <li key={p.lead}>
-                  <strong>{p.lead}</strong>
-                  {p.rest}
-                </li>
-              ))}
-            </Points>
+            {job.groups.map((g) => (
+              <div key={g.name}>
+                <GroupName>{g.name}</GroupName>
+                <Points>
+                  {g.points.map((p) => (
+                    <li key={p.lead}>
+                      <strong>{p.lead}</strong>
+                      {p.rest}
+                    </li>
+                  ))}
+                </Points>
+              </div>
+            ))}
             <ChipList aria-label="Tech used">
               {job.tags.map((t) => (
                 <Chip key={t} $kind={chipKind(t)}>

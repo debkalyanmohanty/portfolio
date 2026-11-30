@@ -29,7 +29,7 @@ const personSchema = {
     name: certification.name,
     recognizedBy: { '@type': 'Organization', name: certification.issuer },
   },
-  knowsAbout: ['Go', 'Golang', 'Node.js', 'TypeScript', 'Java', 'AWS', 'AWS Lambda', 'Data pipelines', 'Backend development', 'REST APIs', 'Serverless'],
+  knowsAbout: ['Go', 'Golang', 'Java', 'Spring Boot', 'Node.js', 'TypeScript', 'Python', 'AWS', 'AWS Lambda', 'AWS Athena', 'AWS Cedar', 'Serverless', 'CI/CD', 'Docker', 'Data pipelines', 'Backend development', 'REST APIs', 'Microservices'],
 };
 
 const Home = () => (

@@ -111,7 +111,10 @@ const Metrics = styled.ul`
   max-width: 720px;
 
   @media (min-width: 560px) {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(4, 1fr);
   }
 `;
 
@@ -149,8 +152,8 @@ const Actions = styled.div`
   gap: 10px;
   margin-top: 28px;
 
-  /* 360px phones: Resume and Email full width, LinkedIn + GitHub side by side */
-  > a:nth-child(-n + 2) { grid-column: 1 / -1; }
+  /* 360px phones: both resumes and Email full width, LinkedIn + GitHub side by side */
+  > a:nth-child(-n + 3) { grid-column: 1 / -1; }
 
   @media (min-width: 560px) {
     display: flex;
@@ -177,7 +180,7 @@ const Hero = () => (
       <Meta>
         <FiMapPin size={14} aria-hidden="true" />
         <span>
-          {profile.experienceSummary} · Open to relocate: {profile.relocate.join(', ')}
+          {profile.experienceSummary} · {profile.location} ({profile.relocation})
         </span>
       </Meta>
 
@@ -192,7 +195,10 @@ const Hero = () => (
 
       <Actions>
         <Button $variant="primary" href={profile.resume} download>
-          <FiDownload size={18} aria-hidden="true" /> Download Resume
+          <FiDownload size={18} aria-hidden="true" /> Backend Resume
+        </Button>
+        <Button href={profile.resumeCloud} download>
+          <FiDownload size={18} aria-hidden="true" /> Cloud / DevOps Resume
         </Button>
         <Button href={`mailto:${profile.email}`}>
           <FiMail size={18} aria-hidden="true" /> Email me

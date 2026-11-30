@@ -101,16 +101,24 @@ const Links = styled.div`
   a { flex: 1; }
 `;
 
-const GoIamArt = () => (
-  <CodeArt aria-hidden="true">
-    <span className="s">$</span> tree go-iam-system
-    {'\n'}go-iam-system
-    {'\n'}├── <span className="k">cmd/server</span>
-    {'\n'}├── <span className="k">internal</span>
-    {'\n'}├── go.mod
-    {'\n'}└── go.sum
-  </CodeArt>
-);
+// Draws a small `tree` listing from a project's art: { repo, dirs, files }
+const TreeArt = ({ art }) => {
+  const entries = [...art.dirs.map((name) => ({ name, dir: true })), ...art.files.map((name) => ({ name }))];
+  return (
+    <CodeArt aria-hidden="true">
+      <span className="s">$</span> tree {art.repo}
+      {'\n'}
+      {art.repo}
+      {entries.map(({ name, dir }, i) => (
+        <span key={name}>
+          {'\n'}
+          {i === entries.length - 1 ? '└── ' : '├── '}
+          {dir ? <span className="k">{name}</span> : name}
+        </span>
+      ))}
+    </CodeArt>
+  );
+};
 
 const Projects = () => (
   <Section id="projects" aria-labelledby="projects-title">
@@ -124,7 +132,7 @@ const Projects = () => (
               {p.image ? (
                 <img src={p.image} alt={p.alt} width="960" height="540" loading="lazy" decoding="async" />
               ) : (
-                <GoIamArt />
+                <TreeArt art={p.art} />
               )}
             </Media>
             <Body>
@@ -146,16 +154,20 @@ const Projects = () => (
                   </Chip>
                 ))}
               </ChipList>
-              <Links>
-                <Button href={p.source} target="_blank" rel="noopener noreferrer" aria-label={`Code: ${p.title} on GitHub`}>
-                  <FiGithub size={16} aria-hidden="true" /> Code
-                </Button>
-                {p.live && (
-                  <Button href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Live demo: ${p.title}`}>
-                    <FiExternalLink size={16} aria-hidden="true" /> Live demo
-                  </Button>
-                )}
-              </Links>
+              {(p.source || p.live) && (
+                <Links>
+                  {p.source && (
+                    <Button href={p.source} target="_blank" rel="noopener noreferrer" aria-label={`Code: ${p.title} on GitHub`}>
+                      <FiGithub size={16} aria-hidden="true" /> Code
+                    </Button>
+                  )}
+                  {p.live && (
+                    <Button href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Live demo: ${p.title}`}>
+                      <FiExternalLink size={16} aria-hidden="true" /> Live demo
+                    </Button>
+                  )}
+                </Links>
+              )}
             </Body>
           </ProjectCard>
         ))}

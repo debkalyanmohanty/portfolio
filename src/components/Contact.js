@@ -57,6 +57,12 @@ const List = styled.ul`
   }
 `;
 
+const Buttons = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+`;
+
 const ITEMS = [
   { icon: FiMail, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { icon: FiPhone, label: 'Phone', value: profile.phone, href: profile.phoneHref },
@@ -71,7 +77,7 @@ const Contact = () => (
         <Eyebrow>Contact</Eyebrow>
         <SectionTitle id="contact-title">Let&apos;s talk</SectionTitle>
         <Lead>
-          Open to backend, full-stack and cloud roles in {profile.relocate.join(', ')}. Notice period:{' '}
+          Open to backend, cloud and DevOps roles. Based in {profile.location}, {profile.relocation}. Notice period:{' '}
           {profile.noticePeriod}.
         </Lead>
         <List>
@@ -87,9 +93,14 @@ const Contact = () => (
             </li>
           ))}
         </List>
-        <Button $variant="primary" href={profile.resume} download>
-          <FiDownload size={18} aria-hidden="true" /> Download Resume (PDF)
-        </Button>
+        <Buttons>
+          <Button $variant="primary" href={profile.resume} download>
+            <FiDownload size={18} aria-hidden="true" /> Backend Resume (PDF)
+          </Button>
+          <Button href={profile.resumeCloud} download>
+            <FiDownload size={18} aria-hidden="true" /> Cloud / DevOps Resume (PDF)
+          </Button>
+        </Buttons>
       </Panel>
     </Container>
   </Section>
