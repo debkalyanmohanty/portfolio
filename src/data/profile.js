@@ -113,14 +113,14 @@ export const projects = [
     image: null,
     art: {
       repo: 'payments-api',
-      dirs: ['src/main/java', 'src/main/resources/db/migration', 'src/test/java'],
+      dirs: ['.github/workflows', 'frontend', 'src'],
       files: ['docker-compose.yml', 'pom.xml'],
     },
     problem: 'Money APIs must never post a transfer twice or let an account go overdrawn, even when clients retry.',
     built:
       'A Spring Boot REST API for accounts, credits, debits and transfers. Transfers run in a single transaction with row locking and idempotency keys. JWT login, per-user rate limiting, JPQL reports by category, Flyway migrations, Swagger docs, JUnit / Mockito tests, Docker Compose and a CI pipeline that builds and tests on every push.',
     tags: ['Java 17', 'Spring Boot 3', 'Spring Data JPA', 'PostgreSQL', 'Spring Security (JWT)', 'Docker', 'GitHub Actions'],
-    source: null,
+    source: 'https://github.com/debkalyanmohanty/payments-api',
     live: null,
   },
   {
